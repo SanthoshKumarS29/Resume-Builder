@@ -3,10 +3,31 @@ import ResumeContext from '../hooks/ResumeContext'
 import axios from 'axios'
 import { FiMinusCircle,FiPlusCircle } from "react-icons/fi";
 import { useNavigate } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+
+import {
+    updatePersonalDetails,
+    addSkill,
+    removeSkill,
+    updateSkill,
+    addEducation,
+    removeEducation,
+    updateEducation,
+    addWorkExperience,
+    removeWorkExperience,
+    updateWorkExperience,
+    addCertificate,
+    removeCertificate,
+    updateCertificate,
+    resetForm,
+} from "../../redux/features/resume/resumeSlice";
 
 
 const Form = () => {
-    const {state, dispatch} = useContext(ResumeContext)
+    // const {state, dispatch} = useContext(ResumeContext)
+
+    const state = useSelector((state) => state.resume);
+    const dispatch = useDispatch()
     const navigate = useNavigate()
 
     // Handle personal details change
@@ -38,7 +59,7 @@ const Form = () => {
                 <div className='md:px-4 md:py-5 p-6'>
                 <h2 className='text-2xl font-bold textgray-900 text-center mb-8'>Build Your Resume</h2>
                 <form className='space-y-8' onSubmit={handleSubmit}>
-                    {/* Personal Info */}
+                    Personal Info
                     <div>
                         <h3 className='text-lg font-medium text-gray-900 mb-4'>Personal Information</h3>
                         <div className='grid grid-cols-1 gap-y-6 gap-x-4 md:grid-cols-2'>
