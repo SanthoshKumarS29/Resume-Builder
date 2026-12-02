@@ -46,7 +46,7 @@ const ResumeOne = () => {
     if(loading) return <ResumeScannerLoading /> 
     if (!resumeData) return <p>Loading...</p>;
 
-    const { personalDetails, workExperinence, education, skills, certifications } = resumeData;
+    const { personalDetails, workExperience, education, skills, certifications } = resumeData;
 
     return (
         <div>
@@ -68,7 +68,7 @@ const ResumeOne = () => {
 
                 <section className="mb-6">
                     <h2 className="text-xl font-bold border-b-2 border-gray-300 mb-2">Work Experience</h2>
-                    {workExperinence.map((exp, index) => (
+                    {workExperience.map((exp, index) => (
                     <div key={index} className="mb-4">
                         <h3 className="font-bold">{exp.position}</h3>
                         <p className="italic">{exp.company}</p>

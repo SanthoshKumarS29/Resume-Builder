@@ -21,7 +21,7 @@ const resumeSchema = new mongoose.Schema({
             graduateDate:Date,
         }
     ],
-    workExperinence:[
+    workExperience:[
         {
             jobTitle:String,
             company:String,
