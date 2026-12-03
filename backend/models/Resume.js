@@ -18,16 +18,16 @@ const resumeSchema = new mongoose.Schema({
             institution:String,
             degree:String,
             fieldofStudy:String,
-            graduateDate:Date,
+            graduateDate:String,
         }
     ],
     workExperience:[
         {
-            jobTitle:String,
             company:String,
+            jobTitle:String,
             location:String,
-            startDate:Date,
-            endDate:Date,
+            startDate:String,
+            endDate:String,
             description:String,
         }
     ],
