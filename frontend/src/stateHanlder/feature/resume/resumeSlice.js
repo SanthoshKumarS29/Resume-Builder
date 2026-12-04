@@ -74,8 +74,8 @@ const resumeSlice = createSlice({
 
         addWorkExperience: (state) => {
             state.workExperience.push({
-                jobTitle: "",
                 company: "",
+                jobTitle: "",
                 location: "",
                 startDate: "",
                 endDate: "",

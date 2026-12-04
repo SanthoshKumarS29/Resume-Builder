@@ -70,7 +70,7 @@ const ResumeOne = () => {
                     <h2 className="text-xl font-bold border-b-2 border-gray-300 mb-2">Work Experience</h2>
                     {workExperience.map((exp, index) => (
                     <div key={index} className="mb-4">
-                        <h3 className="font-bold">{exp.position}</h3>
+                        <h3 className="font-bold">{exp.jobTitle}</h3>
                         <p className="italic">{exp.company}</p>
                         <p className="text-sm text-gray-600">{exp.startDate} - {exp.endDate}</p>
                         <p>{exp.description}</p>

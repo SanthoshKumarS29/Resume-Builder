@@ -138,12 +138,12 @@ const Form = () => {
                             <div key={index} className='mb-4 p-4 border border-gray-200 rounded-md'>
                                 <div className='grid grid-cols-1 gap-y-2 gap-x-4 md:grid-cols-2'>
                                     <div className='mt-4'>
-                                        <label htmlFor={`jobTitle-${index}`} className='block text-sm font-medium text-gray-700'>Job Title</label>
-                                        <input type="text" value={exp.jobTitle} onChange={(e) => handleWorkExperienceChange(index, 'jobTitle', e.target.value)} placeholder='TechInnovate Solution' required className='mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm' />
+                                        <label htmlFor={`company-${index}`} className='block text-sm font-medium text-gray-700'>Company Name</label>
+                                        <input type="text" value={exp.company} onChange={(e) => handleWorkExperienceChange(index, 'company', e.target.value)} placeholder='TechInnovate Solution' required className='mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm' />
                                     </div>
                                     <div className='mt-4'>
-                                        <label htmlFor={`company-${index}`} className='block text-sm font-medium text-gray-700'>Company Name</label>
-                                        <input type="text" value={exp.company} onChange={(e) => handleWorkExperienceChange(index, 'company', e.target.value)} placeholder='senior software engineer' required className='mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm' />
+                                        <label htmlFor={`jobTitle-${index}`} className='block text-sm font-medium text-gray-700'>Job Title</label>
+                                        <input type="text" value={exp.jobTitle} onChange={(e) => handleWorkExperienceChange(index, 'jobTitle', e.target.value)} placeholder='Senior Software Engineer' required className='mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm' />
                                     </div>
                                     <div className='mt-4 '>
                                         <label htmlFor={`location-${index}`} className='block text-sm font-medium text-gray-700'>Location</label>
