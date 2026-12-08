@@ -82,9 +82,9 @@ const ResumeOne = () => {
                     <h2 className="text-xl font-bold border-b-2 border-gray-300 mb-2">Education</h2>
                     {education.map((edu, index) => (
                     <div key={index} className="mb-2">
-                        <h3 className="font-bold">{edu.degree} in {edu.fieldOfStudy}</h3>
+                        <h3 className="font-bold">{edu.degree} in {edu.fieldofStudy}</h3>
                         <p>{edu.institution}</p>
-                        <p className="text-sm text-gray-600">Graduated: {edu.graduationDate}</p>
+                        <p className="text-sm text-gray-600">Graduated: {edu.graduateDate}</p>
                     </div>
                     ))}
                 </section>
