@@ -4,14 +4,35 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf'
 import ResumeScannerLoading from '../../loadingpage/LoadingDesign';
 import { Link } from 'react-router-dom';
+import { sampleData } from '../../../uitls/ssampleData';
 
 
-const ResumeOne = () => {
-    const [resumeData, setResumeData] = useState(null);
+const ResumeOne = ({ resumeData }) => {
     const [loading, setLoading] = useState(true)
     const resumeRef = useRef(); 
 
+    const hasUserInput = 
+        Object.values(resumeData.personalDetails || {}).some(value => value.trim()) ||
+        (resumeData.skills || []).some(value => value.trim()) ||
+        (resumeData.workExperience || []).some(exp => Object.values(exp).some(value => value.trim())) ||
+        (resumeData.education || []).some(edu => Object.values(edu).some(value => value.trim())) ||
+        (resumeData.certifications || []).some(value => value.trim());
+
+    const data = hasUserInput ? resumeData : sampleData;
+    const { personalDetails, workExperience, education, skills, certifications } = data;
+
+    const formaData = (data) => {
+        if (!data) return '';
+
+        return new Date(data).toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+        }); 
+    }
+
     const handleDownload = async () => { 
+        if(!resumeRef.current) return;
+
         const canvas = await html2canvas(resumeRef.current,{
             scale:2,
             useCORS: true
@@ -24,29 +45,8 @@ const ResumeOne = () => {
         pdf.save('ReumeOne.pdf');
     }
 
-    const loadResume = async () => {
-        try {
-            const response = await axios.get('http://localhost:1000/api/route/resume/data');
-            setResumeData(response.data);
-            console.log(response.data);
-        } catch (error) {
-            console.error("Error fetching resume data:", error.response ? error.response.data : error.message);
-        }
-    };
 
-    useEffect(() => {
-        loadResume();
-        const loadingTimer = setTimeout(() => {
-            setLoading(false);
-        }, 5000); // 3000ms = 3 seconds
-
-        return () => clearTimeout(loadingTimer);
-    }, []);
-
-    if(loading) return <ResumeScannerLoading /> 
-    if (!resumeData) return <p>Loading...</p>;
-
-    const { personalDetails, workExperience, education, skills, certifications } = resumeData;
+    // const { personalDetails, workExperience, education, skills, certifications } = resumeData;
 
     return (
         <div>
