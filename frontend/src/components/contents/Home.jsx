@@ -39,7 +39,7 @@ const Home = () => {
                                 <Link to='/register'>Yes, sign me up</Link>
                             </button>
                             <button className='border-2 border-black bg-white text-black px-5 py-2 text-base font-bold rounded-lg hover:bg-black hover:text-white duration-200'>
-                                <Link to='/resumebuilder'>No, Thanks</Link>
+                                <Link to='/viewtemplates'>No, Thanks</Link>
                             </button>
                         </div>
                     </div>

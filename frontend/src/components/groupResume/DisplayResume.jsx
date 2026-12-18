@@ -1,13 +1,31 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+import axios from 'axios';
 import ResumeOne from '../Resume/designs/ResumeOne'
 import ResumeTwo from '../Resume/designs/ResumeTwo'
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
+
+import { setResumeData } from '../../stateHanlder/feature/resume/resumeSlice';
+import { hasResumeContent } from '../../uitls/resumeHelper';
 
 const DisplayResume = () => {
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const resumeData = useSelector((state) => state.resume);
+
+  useEffect(() => {
+    const fetchResumeData = async () => {
+      try{
+        const response = await axios.get('http://localhost:1000/api/route/resume/data');
+        dispatch(setResumeData(response.data));
+      } catch (error) {
+        console.error('Error fetching resume data:', error);
+      }
+    };
+    fetchResumeData();
+  }, [dispatch]);
 
   const templates = [
     {
@@ -28,6 +46,7 @@ const DisplayResume = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {templates.map((template) => {
           const TemplateComponent = template.component;
+          const showSampleFallback = !hasResumeContent(resumeData);
           
           return(
             <div className="bg-white rounded-lg shadow-md overflow-hidden" key={template.id}>
@@ -36,7 +55,10 @@ const DisplayResume = () => {
               </div>
               <div className="p-4">
                 <div className="aspect-auto overflow-hidden bg-white border border-gray-200">
-                  <TemplateComponent resumeData={resumeData} />
+                  <TemplateComponent 
+                    resumeData={resumeData} 
+                    showSampleFallback={showSampleFallback}
+                  />
                 </div>
               </div>
               <button onClick={() => navigate(`/resumebuilder/${template.id}`)} className="w-full">

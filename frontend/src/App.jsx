@@ -26,8 +26,6 @@ function App() {
           <Route path='/register' element={<Register />} />
           <Route path='/otp-verify' element={<OtpVerify />} />
           <Route path='/resumebuilder/:templateId' element={<Cover />} />
-          <Route path='/resumetemplate/one' element={<ResumeOne />} />
-          <Route path='/resumetemplate/two' element={<ResumeTwo />} />
           <Route path='/viewtemplates' element={<DisplayResume />} />       
         </Routes>
       </div>

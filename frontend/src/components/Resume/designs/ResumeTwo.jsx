@@ -5,29 +5,14 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf'
 import ResumeScannerLoading from '../../loadingpage/LoadingDesign';
 import { sampleData } from '../../../uitls/ssampleData';
+import { mergeResumeData } from '../../../uitls/resumeHelper';
 
-const ResumeTwo = ({ resumeData }) => {
+const ResumeTwo = ({ resumeData = {}, showSampleFallback = false }) => {
     const [loading, setLoading] = useState(true);
     const resumeRef = useRef();
 
-    const hasUserInput = 
-        Object.values(resumeData.personalDetails || {}).some(value => value.trim()) ||
-        (resumeData.skills || []).some(value => value.trim()) ||
-        (resumeData.workExperience || []).some(exp => Object.values(exp).some(value => value.trim())) ||
-        (resumeData.education || []).some(edu => Object.values(edu).some(value => value.trim())) ||
-        (resumeData.certifications || []).some(value => value.trim());
-
-    const data = hasUserInput ? resumeData : sampleData;
+    const data = showSampleFallback ? mergeResumeData(resumeData, sampleData) : resumeData;
     const { personalDetails, workExperience, education, skills, certifications } = data;
-
-    const formaData = (data) => {
-        if (!data) return '';
-
-        return new Date(data).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-        }); 
-    }
 
     const handleDownload = async () => { 
         const canvas = await html2canvas(resumeRef.current,{
@@ -51,7 +36,7 @@ const ResumeTwo = ({ resumeData }) => {
                     <h1 className="text-2xl font-bold mb-2">{personalDetails.name}</h1>
                     <p className="text-sm">{personalDetails.email}</p>
                     <p className="text-sm">{personalDetails.phone}</p>
-                    <p className="text-sm">{personalDetails.location}</p>
+                    <p className="text-sm">{personalDetails.address}</p>
                 </header>
 
                 <section className="mb-6">

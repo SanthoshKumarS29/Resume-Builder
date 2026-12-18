@@ -2,6 +2,7 @@ import React from 'react'
 import { useSelector } from 'react-redux'
 import Form from '../Form'
 import ResumeOne from '../designs/ResumeOne'
+import ResumeTwo from '../designs/ResumeTwo'
 import { useParams } from 'react-router-dom'
 
 const Cover = () => {

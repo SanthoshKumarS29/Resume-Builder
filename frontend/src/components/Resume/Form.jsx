@@ -20,6 +20,7 @@ import {
     removeCertificate,
     updateCertificate,
     resetForm,
+    setResumeData,
 } from '../../stateHanlder/feature/resume/resumeSlice'
 
 
@@ -52,19 +53,16 @@ const Form = () => {
     const handleCertificateChange = (index, value) => {
         dispatch(updateCertificate({ index, value }));
     }
-        
-
-    
 
     // handlesubmit Form
     const handleSubmit = async (e) => {
         e.preventDefault();
 
         try {
-            const res = await axios.post('http://localhost:1000/api/route/resume/reg', state)
+            const res = await axios.post('http://localhost:1000/api/route/resume/reg', state);
+            dispatch(setResumeData(res.data));
             alert('Resume Submitted Successfully');
-            navigate('/resumetemplate/one')
-            dispatch(resetForm());
+            navigate('/viewtemplates');
         } catch (error) {
             alert('Error Submitting Resume')
             console.log(error)

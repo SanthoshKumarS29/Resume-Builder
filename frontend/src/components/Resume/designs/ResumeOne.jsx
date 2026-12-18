@@ -5,30 +5,15 @@ import jsPDF from 'jspdf'
 import ResumeScannerLoading from '../../loadingpage/LoadingDesign';
 import { Link } from 'react-router-dom';
 import { sampleData } from '../../../uitls/ssampleData';
+import { mergeResumeData } from '../../../uitls/resumeHelper';
 
 
-const ResumeOne = ({ resumeData }) => {
+const ResumeOne = ({ resumeData = {}, showSampleFallback = false }) => {
     const [loading, setLoading] = useState(true)
     const resumeRef = useRef(); 
 
-    const hasUserInput = 
-        Object.values(resumeData.personalDetails || {}).some(value => value.trim()) ||
-        (resumeData.skills || []).some(value => value.trim()) ||
-        (resumeData.workExperience || []).some(exp => Object.values(exp).some(value => value.trim())) ||
-        (resumeData.education || []).some(edu => Object.values(edu).some(value => value.trim())) ||
-        (resumeData.certifications || []).some(value => value.trim());
-
-    const data = hasUserInput ? resumeData : sampleData;
+    const data = showSampleFallback ? mergeResumeData(resumeData, sampleData) : resumeData;
     const { personalDetails, workExperience, education, skills, certifications } = data;
-
-    const formaData = (data) => {
-        if (!data) return '';
-
-        return new Date(data).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'short',
-        }); 
-    }
 
     const handleDownload = async () => { 
         if(!resumeRef.current) return;
@@ -44,9 +29,6 @@ const ResumeOne = ({ resumeData }) => {
         const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width; pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight); 
         pdf.save('ReumeOne.pdf');
     }
-
-
-    // const { personalDetails, workExperience, education, skills, certifications } = resumeData;
 
     return (
         <div>

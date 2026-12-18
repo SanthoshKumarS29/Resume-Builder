@@ -105,6 +105,16 @@ const resumeSlice = createSlice({
             state.certifications[index] = value
         },
 
+        setResumeData: (state, action) => {
+            const data = action.payload;;
+
+            state.personalDetails = data.personalDetails ?? initialState.personalDetails;
+            state.skills = data.skills ?? initialState.skills;
+            state.education = data.education ?? initialState.education;
+            state.workExperience = data.workExperience ?? initialState.workExperience;
+            state.certifications = data.certifications ?? initialState.certifications;
+        },
+
         resetForm: () => initialState
     }
 })
@@ -124,6 +134,7 @@ export const {
     removeCertificate,
     updateCertificate,
     resetForm,
+    setResumeData
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;
