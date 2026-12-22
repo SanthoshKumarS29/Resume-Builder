@@ -252,3 +252,29 @@ export const login = async (req,res) => {
         });
     }
 }
+
+// get Current User
+
+export const getCurrentUser = async (req,res) => {
+    try{
+
+        const user = await Users.findById(req.user._id).select('-password');
+
+        if(!user){
+            return res.status(404).json({
+                message: "User not found"
+            });
+        };
+
+        return res.status(200).json({
+            message: "Current user retrieved successfully",
+            user
+        });
+
+    } catch (error) {
+        console.error("Get current user error:", error.message);
+        return res.status(500).json({
+            message: "Failed to retrieve current user"
+        });
+    }
+}

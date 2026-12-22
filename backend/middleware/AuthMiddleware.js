@@ -1,29 +1,39 @@
 import jwt from 'jsonwebtoken';
 
 const authMiddleware = (req, res, next) => {
-    const token = req.header('Authorization');
-    console.log('Received Token', token)
-    if (!token || !token.startsWith('Bearer ')) {
-        return res.status(401).json({ error: 'Invalid Token Format' });
+    const authHeader = req.headers.authorization;
+
+    //  Check authorization header
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            message: "Authentication required"
+        });
     }
 
-    if(!token)
-        return res.status(401).json({
-            error:'No Token Provided'
-    })
+    const token = authHeader.split(" ")[1];
+
 
     try {
-        const decoded = jwt.verify(token.split(' ')[1], process.env.JWT_KEY);
+        const decoded = jwt.verify(token, process.env.JWT_KEY,  { algorithms: ["HS256"] });
         if (!decoded._id) {
-            throw new Error("Token is missing user ID");
+            return res.status(401).json({
+                message: "Invalid token payload"
+            });
         }
-        req.user = decoded
+        req.user = {
+            _id: decoded._id
+        }
         next()
     } catch (error) {
-        console.log('Token Verification error', error)
-        res.status(401).json({
-            error:"Invalid Token"
-        })
+        if (error.name === "TokenExpiredError") {
+            return res.status(401).json({
+                message: "Token expired. Please login again"
+            });
+        }
+
+        return res.status(401).json({
+            message: "Invalid authentication token"
+        });
     }
 }
 
