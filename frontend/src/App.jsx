@@ -1,4 +1,6 @@
 import './App.css'
+import { useDispatch } from 'react-redux'
+import { useEffect } from 'react'
 
 import { Routes,Route } from "react-router-dom"
 import Navbar from "./components/constant-files/Navbar"
@@ -11,9 +13,15 @@ import ResumeOne from './components/Resume/designs/ResumeOne'
 import DisplayResume from './components/groupResume/DisplayResume'
 import Footer from './components/constant-files/Footer'
 import ResumeTwo from './components/Resume/designs/ResumeTwo'
+import {checkAuth} from './stateHanlder/feature/auth/authSlice'
 
 function App() {
 
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    dispatch(checkAuth());
+  }, [dispatch]);
 
   return (
     <>

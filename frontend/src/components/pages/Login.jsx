@@ -2,11 +2,13 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { CiMail,CiUnlock } from "react-icons/ci";
 import axios from 'axios';
-
+import { useDispatch } from 'react-redux';
+import { setCredentials } from '../../stateHanlder/feature/auth/authSlice';
 
 const Login = () => {
 
-    const navigate = useNavigate('')
+    const dispatch = useDispatch();
+    const navigate = useNavigate()
 
     const [loginData, setLoginData] = useState({
         email:'',
@@ -21,9 +23,10 @@ const Login = () => {
         e.preventDefault();
         try {
             const res = await axios.post('http://localhost:1000/api/route/login', loginData)
-            localStorage.setItem('token', res.data.token)
-            alert('login Successful')
-            navigate('/')
+            const { token, userDetails } = res.data;
+            localStorage.setItem('token', token);
+            dispatch(setCredentials({ token, user: userDetails }));
+            navigate('/viewtemplates')
         } catch (error) {
             alert('login Failed')
             console.log(error)

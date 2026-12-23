@@ -2,9 +2,13 @@ import axios from 'axios';
 import React, { useState } from 'react'
 import { PiNumberCircleSixBold } from "react-icons/pi";
 import { useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { setCredentials } from '../../stateHanlder/feature/auth/authSlice';
 
 
 const OtpVerify = () => {
+
+    const dispatch = useDispatch();
     const [otp, setOtp] = useState('')
     const navigate = useNavigate()
 
@@ -12,10 +16,18 @@ const OtpVerify = () => {
         e.preventDefault();
         const activationToken = localStorage.getItem('activationToken')
         try {
-            const res = await axios.post('http://localhost:1000/api/route/verify/otp', {otp, activationToken: activationToken})
-            alert(res.data.message);
+            const res = await axios.post('http://localhost:1000/api/route/verify/otp', {otp, activationToken});
+
+            const { token, userDetails } = res.data;
+
+            localStorage.setItem('token', token);
+
+            localStorage.removeItem("activationToken");
+
+            dispatch(setCredentials({ token, user: userDetails }));
+            
             if(res.status === 200){
-                navigate('/resumebuilder')
+                navigate('/viewtemplates')
             }
         } catch (error){
             alert(error.res?.data?.message)
