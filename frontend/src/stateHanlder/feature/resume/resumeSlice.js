@@ -115,7 +115,8 @@ const resumeSlice = createSlice({
             state.certifications = data.certifications ?? initialState.certifications;
         },
 
-        resetForm: () => initialState
+        resetForm: () => initialState,
+        resetResume: () => initialState
     }
 })
 
@@ -134,7 +135,8 @@ export const {
     removeCertificate,
     updateCertificate,
     resetForm,
-    setResumeData
+    setResumeData,
+    resetResume
 } = resumeSlice.actions;
 
 export default resumeSlice.reducer;

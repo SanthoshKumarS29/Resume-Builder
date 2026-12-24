@@ -4,8 +4,15 @@ import axios from "axios";
 
 export const checkAuth = createAsyncThunk("auth/checkAuth", async (_, { rejectWithValue }) => {
     const token = localStorage.getItem("token");
+    before
+    // if (!token) {
+    //     return rejectWithValue("No token found");
+    // }
     if (!token) {
-        return rejectWithValue("No token found");
+        return {
+            token: null,
+            user: null
+        };
     }
 
     try {
@@ -63,8 +70,12 @@ const authSlice = createSlice({
             .addCase(checkAuth.fulfilled, (state, action) => {
                 state.user = action.payload.user;
                 state.token = action.payload.token;
-                state.isAuthenticated = true;
+                state.isAuthenticated = Boolean(
+                    action.payload.user && action.payload.token
+                );
+;
                 state.isCheckingAuth = false;
+                state.error = null;
             })
             .addCase(checkAuth.rejected, (state, action) => {
                 state.user = null;
