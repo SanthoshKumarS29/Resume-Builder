@@ -1,6 +1,13 @@
 import mongoose from "mongoose";
 
 const resumeSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Users',
+        required: true,
+        index: true
+    },
+
     personalDetails:{
         name:String,
         email:String,

@@ -4,7 +4,7 @@ import axios from "axios";
 
 export const checkAuth = createAsyncThunk("auth/checkAuth", async (_, { rejectWithValue }) => {
     const token = localStorage.getItem("token");
-    before
+    // before
     // if (!token) {
     //     return rejectWithValue("No token found");
     // }
@@ -23,10 +23,10 @@ export const checkAuth = createAsyncThunk("auth/checkAuth", async (_, { rejectWi
         });
         return {
             token,
-            user: response.data.userDetails
+            user: response.data.user
         }
     } catch (error) {
-        if (error.response?.status === 401) {
+        if (error.response?.status === 401 || error.response?.status === 404) {
             localStorage.removeItem("token");
         }
         return rejectWithValue(error.response.data.message || "Failed to authenticate");

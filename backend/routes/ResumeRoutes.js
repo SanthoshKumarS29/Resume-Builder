@@ -4,7 +4,7 @@ import authMiddleware from '../middleware/AuthMiddleware.js';
 
 const router = express.Router();
 
-router.post('/resume/reg', createResume),
-router.get('/resume/data', getResume)
+router.post('/resume/reg',authMiddleware, createResume),
+router.get('/resume/data', authMiddleware, getResume)
 
 export default router

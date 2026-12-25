@@ -4,7 +4,7 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf'
 import ResumeScannerLoading from '../../loadingpage/LoadingDesign';
 import { Link } from 'react-router-dom';
-import { sampleData } from '../../../uitls/ssampleData';
+import { sampleData } from '../../../uitls/sampleData';
 import { mergeResumeData } from '../../../uitls/resumeHelper';
 
 
