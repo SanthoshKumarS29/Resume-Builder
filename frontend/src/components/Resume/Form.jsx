@@ -67,8 +67,14 @@ const Form = () => {
         }
 
         try {
-            const res = await axios.post('http://localhost:1000/api/route/resume/reg', state);
-            
+            const res = await axios.post('http://localhost:1000/api/route/resume/reg', state,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
             if (localStorage.getItem("token") !== token) {
                 return;
             }

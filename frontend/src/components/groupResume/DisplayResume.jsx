@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios';
 import ResumeOne from '../Resume/designs/ResumeOne'
 import ResumeTwo from '../Resume/designs/ResumeTwo'
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useDispatch } from 'react-redux';
 
@@ -10,13 +10,19 @@ import { setResumeData, resetResume } from '../../stateHanlder/feature/resume/re
 import { hasResumeContent } from '../../uitls/resumeHelper';
 import { sampleData } from '../../uitls/sampleData';
 import { logout } from '../../stateHanlder/feature/auth/authSlice';
+import AuthPopup from '../constant-files/AuthPopup';
 
 const DisplayResume = () => {
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const location = useLocation();
 
   const resumeData = useSelector((state) => state.resume);
+  const [showAuthPopup, setShowAuthPopup] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
+
+  const pendingTemplate = location.state?.selectedTemplate;
 
   const { isAuthenticated, isCheckingAuth, token } =
     useSelector((state) => state.auth);
@@ -48,13 +54,65 @@ const DisplayResume = () => {
           hasSavedResume: true
         });
       } catch (error) {
-        console.error('Error fetching resume data:', error);
+        if (controller.signal.aborted) return;
+
+        const status = error.response?.status;
+
+        if (status === 401) {
+
+          if (localStorage.getItem("token") !== token) {
+            return;
+          }
+
+          localStorage.removeItem("token");
+
+          dispatch(logout());
+          dispatch(resetResume());
+
+          return;
+        }
+
+        setResult({
+          token,
+          hasSavedResume: false,
+          error: status === 404
+            ? null
+            : "Unable to load your saved resume"
+        });
       }
     };
 
     fetchResumeData();
     return () => controller.abort();
   }, [dispatch, isCheckingAuth, isAuthenticated, token]);
+
+  useEffect(() => {
+
+    if (isCheckingAuth || !isAuthenticated || !token) {
+      return;
+    }
+
+    if (!pendingTemplate) {
+      return;
+    }
+
+    if (!['one', 'two'].includes(pendingTemplate)) {
+      return;
+    }
+
+    if (result?.token !== token) {
+      return;
+    }
+
+    if (result?.error) {
+      return;
+    }
+
+    navigate(`/resumebuilder/${pendingTemplate}`, {
+      replace: true
+    });
+
+  }, [isCheckingAuth, isAuthenticated, token, pendingTemplate, result, navigate]);
 
   const templates = [
     {
@@ -80,6 +138,18 @@ const DisplayResume = () => {
     );
   }
 
+  const handleTemplateSelect = (templateId) => {
+
+    if (isCheckingAuth) return;
+
+    if (!isAuthenticated || !token) {
+      setSelectedTemplate(templateId);
+      setShowAuthPopup(true);
+    }
+
+    navigate(`/resumebuilder/${templateId}`);
+  };
+
   const displayData =
     isAuthenticated &&
       result?.token === token &&
@@ -91,9 +161,9 @@ const DisplayResume = () => {
     <div className="container mx-auto p-4">
       <h1 className="text-3xl font-bold text-center mb-8">Resume Designs</h1>
       {isAuthenticated && result?.error && (
-          <p className="text-red-600 text-center mb-4">
-              {result.error}
-          </p>
+        <p className="text-red-600 text-center mb-4">
+          {result.error}
+        </p>
       )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {templates.map((template) => {
@@ -112,7 +182,7 @@ const DisplayResume = () => {
                   />
                 </div>
               </div>
-              <button onClick={() => navigate(`/resumebuilder/${template.id}`)} className="w-full">
+              <button onClick={() => handleTemplateSelect(template.id)} className="w-full">
                 <div className="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded">
                   Use this Template
                 </div>
@@ -123,6 +193,15 @@ const DisplayResume = () => {
 
         })}
       </div>
+      {showAuthPopup && (
+        <AuthPopup
+          selectedTemplate={selectedTemplate}
+          onClose={() => {
+            setShowAuthPopup(false)
+            setSelectedTemplate(null)
+          }}
+        />
+      )}
     </div>
   )
 }

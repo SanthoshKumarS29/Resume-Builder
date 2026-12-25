@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { IoPersonOutline } from "react-icons/io5";
 import { CiMail,CiUnlock } from "react-icons/ci";
 import { GoArrowLeft } from "react-icons/go";
@@ -7,7 +7,10 @@ import axios from 'axios';
 
 
 const Register = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const selectedTemplate = location.state?.selectedTemplate;
 
   const [formData, SetFormData] = useState({
     username:'',
@@ -36,7 +39,7 @@ const Register = () => {
       const res = await axios.post('http://localhost:1000/api/route/register', {username,email,password})
       localStorage.setItem('activationToken', res.data.activationToken)
       alert(res.data.message)
-      navigate('/otp-verify')
+      navigate('/otp-verify', {state: { selectedTemplate }})
     } catch (error) {
       alert('Registration Failed')
       console.log(error)

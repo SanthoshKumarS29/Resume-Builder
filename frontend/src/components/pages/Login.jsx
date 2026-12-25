@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { CiMail,CiUnlock } from "react-icons/ci";
 import axios from 'axios';
 import { useDispatch } from 'react-redux';
@@ -8,7 +8,10 @@ import { setCredentials } from '../../stateHanlder/feature/auth/authSlice';
 const Login = () => {
 
     const dispatch = useDispatch();
-    const navigate = useNavigate()
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const selectedTemplate = location.state?.selectedTemplate;
 
     const [loginData, setLoginData] = useState({
         email:'',
@@ -26,7 +29,7 @@ const Login = () => {
             const { token, userDetails } = res.data;
             localStorage.setItem('token', token);
             dispatch(setCredentials({ token, user: userDetails }));
-            navigate('/viewtemplates')
+            navigate('/viewtemplates', { replace: true, state: { selectedTemplate } });
         } catch (error) {
             alert('login Failed')
             console.log(error)
@@ -39,7 +42,7 @@ const Login = () => {
             <div>
                 <h2 className='mt-6 text-center text-3xl font-extrabold text-gray-900'>Sign in to your Account</h2>
                 <p className='mt-2 text-center text-sm text-gray-600'>Or
-                    <Link to='/register' className='font-medium text-blue-600 hover:text-blue-500 pl-2'>Create a new account</Link>
+                    <Link to='/register' state={{ selectedTemplate }} className='font-medium text-blue-600 hover:text-blue-500 pl-2'>Create a new account</Link>
                 </p>
             </div>
 

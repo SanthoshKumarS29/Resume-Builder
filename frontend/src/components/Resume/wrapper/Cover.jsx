@@ -12,9 +12,15 @@ const Cover = () => {
   const renderTemplate = () => {
     switch (templateId) {
       case 'one':
-        return <ResumeOne resumeData={resumeData} />;
+        return <ResumeOne
+          resumeData={resumeData}
+          showSampleFallback={true}
+        />;
       case 'two':
-        return <ResumeTwo resumeData={resumeData} />;
+        return <ResumeTwo 
+          resumeData={resumeData}
+          showSampleFallback={true}
+        />;
       default:
         return <p>Selected resume template not found.</p>;;
     }
