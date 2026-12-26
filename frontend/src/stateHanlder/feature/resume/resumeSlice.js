@@ -1,6 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit'
 
 const initialState = {
+    resumeId: null,
+    originalData: null,
+
     personalDetails: {
         name: "",
         email: "",
@@ -106,13 +109,29 @@ const resumeSlice = createSlice({
         },
 
         setResumeData: (state, action) => {
-            const data = action.payload;;
+            const data = action.payload;
 
-            state.personalDetails = data.personalDetails ?? initialState.personalDetails;
-            state.skills = data.skills ?? initialState.skills;
-            state.education = data.education ?? initialState.education;
-            state.workExperience = data.workExperience ?? initialState.workExperience;
-            state.certifications = data.certifications ?? initialState.certifications;
+            state.resumeId = data._id ?? null;
+
+            const resumeFields = {
+                personalDetails: {
+                    ...initialState.personalDetails,
+                    ...data.personalDetails
+                },
+                skills: data.skills ?? initialState.skills,
+                education: data.education ?? initialState.education,
+                workExperience:
+                    data.workExperience ?? initialState.workExperience,
+                certifications:
+                    data.certifications ?? initialState.certifications
+            };
+
+            Object.assign(state, resumeFields);
+
+            state.originalData = JSON.parse(
+                JSON.stringify(resumeFields)
+            );
+
         },
 
         resetForm: () => initialState,

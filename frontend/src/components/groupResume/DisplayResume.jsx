@@ -30,6 +30,28 @@ const DisplayResume = () => {
   const [result, setResult] = useState(null);
 
   useEffect(() => {
+    if (isCheckingAuth || !isAuthenticated || !token) {
+      return;
+    }
+    if (!pendingTemplate) {
+      return;
+    }
+    if (!['one', 'two'].includes(pendingTemplate)) {
+      return;
+    }
+    if (result?.token !== token) {
+      return;
+    }
+    if (result?.error) {
+      return;
+    }
+    navigate(`/resumebuilder/${pendingTemplate}`, {
+      replace: true
+    });
+
+  }, [isCheckingAuth, isAuthenticated, token, pendingTemplate, result, navigate]);
+
+  useEffect(() => {
     if (isCheckingAuth) return;
 
     dispatch(resetResume());
@@ -86,33 +108,6 @@ const DisplayResume = () => {
     return () => controller.abort();
   }, [dispatch, isCheckingAuth, isAuthenticated, token]);
 
-  useEffect(() => {
-
-    if (isCheckingAuth || !isAuthenticated || !token) {
-      return;
-    }
-
-    if (!pendingTemplate) {
-      return;
-    }
-
-    if (!['one', 'two'].includes(pendingTemplate)) {
-      return;
-    }
-
-    if (result?.token !== token) {
-      return;
-    }
-
-    if (result?.error) {
-      return;
-    }
-
-    navigate(`/resumebuilder/${pendingTemplate}`, {
-      replace: true
-    });
-
-  }, [isCheckingAuth, isAuthenticated, token, pendingTemplate, result, navigate]);
 
   const templates = [
     {
@@ -145,6 +140,8 @@ const DisplayResume = () => {
     if (!isAuthenticated || !token) {
       setSelectedTemplate(templateId);
       setShowAuthPopup(true);
+
+      return
     }
 
     navigate(`/resumebuilder/${templateId}`);

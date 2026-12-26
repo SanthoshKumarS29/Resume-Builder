@@ -56,6 +56,34 @@ const Form = () => {
 
     const { isAuthenticated, token } = useSelector((state) => state.auth);
 
+    const getModifiedFields = () => {
+        const original = state.originalData
+        const changes = {};
+
+        // compare personal detail individually
+        Object.keys(state.personalDetails).forEach((key) => {
+            // if the value not equal excute the condition. if its equal the condition is not execute
+            if (state.personalDetails[key] !== original.personalDetails[key]) {
+                changes[`personalDetails.${key}`] = original.personalDetails[key]
+            }
+        })
+
+        const sections = [
+            "skills",
+            "education",
+            "workExperience",
+            "certifications"
+        ];
+
+        sections.forEach((section) => {
+            if (JSON.stringify(state[section]) !== JSON.stringify(original[section])) {
+                changes[section] = state[section];
+            }
+        });
+
+        return changes;
+    }
+
     // handlesubmit Form
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -66,21 +94,53 @@ const Form = () => {
             return;
         }
 
-        try {
-            const res = await axios.post('http://localhost:1000/api/route/resume/reg', state,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
-                }
-            );
+        const config = {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
 
+        try {
+            let res;
+            if(state.resumeId){
+                const changes = getModifiedFields();
+
+                if(Object.keys(changes).length === 0) {
+                    alert("No changes detected");
+                    return;
+                }
+
+                res = await axios.patch(
+                    `http://localhost:1000/api/route/resume/${state.resumeId}`,
+                    changes,
+                    config
+                )
+
+                // console.log(res.updatedResume.personalDetails)
+            } else {
+
+                // create new resume
+                const resumeData ={
+                    personalDetails: state.personalDetails,
+                    skills: state.skills,
+                    education: state.education,
+                    workExperience: state.workExperience,
+                    certifications: state.certifications
+                }
+
+                res = await axios.post('http://localhost:1000/api/route/resume/reg', resumeData, config);
+            }
+    
             if (localStorage.getItem("token") !== token) {
                 return;
             }
 
             dispatch(setResumeData(res.data));
-            alert('Resume Submitted Successfully');
+            alert(
+                state.resumeId
+                ? "Resume updated successfully"
+                : "Resume created successfully"
+            );
             navigate('/viewtemplates');
         } catch (error) {
             alert('Error Submitting Resume')
@@ -254,7 +314,7 @@ const Form = () => {
                             {/* Submit Button */}
                             <div>
                                 <button type='submit' className='w-full inline-flex justify-center py-3 px-4 border border-black shadow-sm text-sm font-medium text-white bg-black hover:bg-white hover:text-black rounded-md duration-200'>
-                                    Generate Resume
+                                    {state.resumeId ? "Update Resume" : "Generate Resume"}
                                 </button>
                             </div>
 

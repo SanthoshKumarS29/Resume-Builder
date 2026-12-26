@@ -71,7 +71,7 @@ const Login = () => {
                         </div>
                         <div className='space-y-4'>
                             <button className='w-full border-2 border-black bg-black text-white px-10 py-3 text-base font-bold rounded-lg hover:bg-white hover:text-black duration-200' type='submit'>Login In</button>
-                            <button className='border-2 border-black bg-white text-black px-10 py-3 text-base font-bold rounded-lg hover:bg-black hover:text-white duration-200 w-full'><Link to='/'>Go Back</Link></button>
+                            <Link to='/' className='inline-block text-center border-2 border-black bg-white text-black px-10 py-3 text-base font-bold rounded-lg hover:bg-black hover:text-white duration-200 w-full'>Go Back</Link>
                         </div>
                     </form>
                 </div>
