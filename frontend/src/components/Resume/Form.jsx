@@ -59,12 +59,13 @@ const Form = () => {
     const getModifiedFields = () => {
         const original = state.originalData
         const changes = {};
+        console.log('entered1')
 
         // compare personal detail individually
         Object.keys(state.personalDetails).forEach((key) => {
             // if the value not equal excute the condition. if its equal the condition is not execute
             if (state.personalDetails[key] !== original.personalDetails[key]) {
-                changes[`personalDetails.${key}`] = original.personalDetails[key]
+                changes[`personalDetails.${key}`] = state.personalDetails[key]
             }
         })
 
@@ -104,6 +105,7 @@ const Form = () => {
             let res;
             if(state.resumeId){
                 const changes = getModifiedFields();
+                console.log('entered2')
 
                 if(Object.keys(changes).length === 0) {
                     alert("No changes detected");
@@ -141,7 +143,7 @@ const Form = () => {
                 ? "Resume updated successfully"
                 : "Resume created successfully"
             );
-            navigate('/viewtemplates');
+            // navigate('/viewtemplates');
         } catch (error) {
             alert('Error Submitting Resume')
             console.log(error)

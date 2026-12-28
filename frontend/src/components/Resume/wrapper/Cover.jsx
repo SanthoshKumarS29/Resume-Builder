@@ -9,6 +9,8 @@ const Cover = () => {
   const resumeData = useSelector((state) => state.resume)
   const { templateId } = useParams();
 
+  console.log('resumedata in form edit page', resumeData)
+
   const renderTemplate = () => {
     switch (templateId) {
       case 'one':

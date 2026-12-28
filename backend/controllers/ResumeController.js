@@ -97,7 +97,7 @@ export const updateResume = async (req, res) => {
             {new: true, runValidators: true}
         )
 
-        if(!updateResume){
+        if(!updatedResume){
             return res.status(404).json({
                 message: "Resume not found"
             });
