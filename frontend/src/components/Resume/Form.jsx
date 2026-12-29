@@ -57,9 +57,8 @@ const Form = () => {
     const { isAuthenticated, token } = useSelector((state) => state.auth);
 
     const getModifiedFields = () => {
-        const original = state.originalData
+        const original = state.originalData;
         const changes = {};
-        console.log('entered1')
 
         // compare personal detail individually
         Object.keys(state.personalDetails).forEach((key) => {

@@ -113,8 +113,6 @@ const resumeSlice = createSlice({
 
             state.resumeId = data._id ?? null;
 
-            console.log('resume Data', data)
-
             const resumeFields = {
                 personalDetails: {
                     ...initialState.personalDetails,
